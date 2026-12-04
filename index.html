@@ -76,8 +76,6 @@ body:before{
   overflow:visible;
 }
 
-/* بدنه پاکت */
-
 .envelope-body{
   position:absolute;
   inset:0;
@@ -103,8 +101,6 @@ body:before{
   opacity:.75;
 }
 
-/* جلوی پاکت */
-
 .envelope-front{
   position:absolute;
   inset:0;
@@ -129,8 +125,6 @@ body:before{
   clip-path:polygon(0 0,50% 57%,0 100%);
 }
 
-/* در پاکت */
-
 .envelope-flap{
   position:absolute;
   top:0;
@@ -144,8 +138,6 @@ body:before{
   z-index:5;
   backface-visibility:visible;
 }
-
-/* نوشته انگلیسی روی پاکت */
 
 .envelope-brand{
   position:absolute;
@@ -177,8 +169,6 @@ body:before{
   background:linear-gradient(90deg,transparent,var(--gold),transparent);
 }
 
-/* باز شدن پاکت */
-
 .envelope-scene.open .envelope-flap{
   transform:rotateX(180deg);
   z-index:1;
@@ -192,8 +182,6 @@ body:before{
 .envelope-scene.open{
   cursor:default;
 }
-
-/* نوشته لمس */
 
 .touch-text{
   margin-top:28px;
@@ -300,12 +288,149 @@ body:before{
   margin:19px auto 23px;
 }
 
+/* اسلایدر نمونه کارها */
+
+.gallery{
+  position:relative;
+  margin:25px auto 26px;
+  width:100%;
+  max-width:410px;
+  z-index:1;
+}
+
+.gallery-heading{
+  margin-bottom:15px;
+}
+
+.gallery-kicker{
+  color:var(--gold);
+  font-family:'Cinzel',Georgia,serif;
+  direction:ltr;
+  font-size:10px;
+  letter-spacing:3px;
+  margin:0 0 7px;
+}
+
+.gallery-title{
+  color:var(--gold-light);
+  font-size:17px;
+  font-weight:500;
+  margin:0;
+}
+
+.gallery-frame{
+  position:relative;
+  width:100%;
+  aspect-ratio:4/3;
+  overflow:hidden;
+  border:1px solid #b89550aa;
+  background:#100e0a;
+  box-shadow:0 12px 30px #0008;
+}
+
+.gallery-slide{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  visibility:hidden;
+  transform:scale(1.035);
+  transition:opacity .65s ease,transform 1s ease,visibility .65s;
+}
+
+.gallery-slide.active{
+  opacity:1;
+  visibility:visible;
+  transform:scale(1);
+}
+
+.gallery-slide img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.gallery-caption{
+  position:absolute;
+  right:0;
+  left:0;
+  bottom:0;
+  padding:30px 15px 13px;
+  color:#fff3d3;
+  font-size:13px;
+  text-align:right;
+  background:linear-gradient(transparent,#000c);
+  text-shadow:0 2px 5px #000;
+}
+
+.gallery-arrow{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:34px;
+  height:34px;
+  border:1px solid #e3c77d99;
+  border-radius:50%;
+  background:#080807bb;
+  color:#f5e4b2;
+  font-size:21px;
+  line-height:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  z-index:3;
+  transition:.2s;
+}
+
+.gallery-arrow:hover{
+  background:#b89550;
+  color:#080808;
+}
+
+.gallery-prev{right:10px}
+.gallery-next{left:10px}
+
+.gallery-bottom{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+  margin-top:13px;
+}
+
+.gallery-dot{
+  width:7px;
+  height:7px;
+  padding:0;
+  border:0;
+  border-radius:20px;
+  background:#756442;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.gallery-dot.active{
+  width:23px;
+  background:var(--gold);
+}
+
+.gallery-counter{
+  margin-top:9px;
+  color:#a99a78;
+  font-size:10px;
+  direction:ltr;
+  letter-spacing:2px;
+}
+
 .actions{
   display:flex;
   gap:9px;
   justify-content:center;
   flex-wrap:wrap;
   margin-top:22px;
+  position:relative;
+  z-index:1;
 }
 
 .action{
@@ -354,6 +479,7 @@ body:before{
   .envelope{height:190px}
   .actions{gap:7px}
   .action{min-width:95px}
+  .gallery{margin-top:23px}
 }
 </style>
 </head>
@@ -373,19 +499,12 @@ body:before{
     tabindex="0"
     aria-label="باز کردن پاکت دعوت‌نامه"
   >
-
     <div class="envelope">
-
       <div class="envelope-body"></div>
-
       <div class="envelope-front"></div>
-
       <div class="envelope-flap"></div>
-
       <div class="envelope-brand">SHAFIEI GOLD</div>
-
     </div>
-
   </div>
 
   <div class="touch-text" id="touchText">
@@ -421,6 +540,71 @@ body:before{
     نورآباد ممسنی، بلوار بسیج،<br>
     انتهای پاساژ سوم جمشیدی
   </p>
+
+  <!-- اسلایدر چهار نمونه کار -->
+
+  <div class="gallery">
+
+    <div class="gallery-heading">
+      <p class="gallery-kicker">OUR COLLECTION</p>
+      <h2 class="gallery-title">نگاهی به زیبایی طلا</h2>
+    </div>
+
+    <div class="gallery-frame" id="galleryFrame">
+
+      <div class="gallery-slide active">
+        <img
+          src="https://dayajewellery.co.in/assets/hero-jewellery-OqF34RGd.jpg"
+          alt="نمونه گردنبند طلا"
+          loading="lazy"
+        >
+        <div class="gallery-caption">گردنبندهای ظریف و چشم‌نواز</div>
+      </div>
+
+      <div class="gallery-slide">
+        <img
+          src="https://cdn.shopify.com/s/files/1/0585/3157/8056/files/Un_inel_elegant_din_aur_cu_un_design_deosebit_a_ezat_pe_o_suprafa_a_intunecata_cu_efecte_de_lumina_care_eviden_iaza_stralucirea_metalului_pre_ios.jpg?v=1746192494"
+          alt="نمونه انگشتر طلا"
+          loading="lazy"
+        >
+        <div class="gallery-caption">انگشترهای خاص و درخشان</div>
+      </div>
+
+      <div class="gallery-slide">
+        <img
+          src="https://wallpapers.com/images/hd/earrings-diamond-and-gold-jewellery-u3r291da4dan3uv4.jpg"
+          alt="نمونه گوشواره طلا"
+          loading="lazy"
+        >
+        <div class="gallery-caption">گوشواره‌های ظریف و لوکس</div>
+      </div>
+
+      <div class="gallery-slide">
+        <img
+          src="https://images.unsplash.com/photo-1716537817238-13298c24016f?auto=format&fit=crop&w=1200&q=85"
+          alt="نمونه دستبند طلا"
+          loading="lazy"
+        >
+        <div class="gallery-caption">دستبندهای زیبا و ماندگار</div>
+      </div>
+
+      <button class="gallery-arrow gallery-prev" id="galleryPrev" type="button" aria-label="تصویر قبلی">‹</button>
+      <button class="gallery-arrow gallery-next" id="galleryNext" type="button" aria-label="تصویر بعدی">›</button>
+
+    </div>
+
+    <div class="gallery-bottom" id="galleryDots">
+      <button class="gallery-dot active" type="button" aria-label="تصویر اول"></button>
+      <button class="gallery-dot" type="button" aria-label="تصویر دوم"></button>
+      <button class="gallery-dot" type="button" aria-label="تصویر سوم"></button>
+      <button class="gallery-dot" type="button" aria-label="تصویر چهارم"></button>
+    </div>
+
+    <div class="gallery-counter" id="galleryCounter">01 / 04</div>
+
+  </div>
+
+  <div class="gold-line"></div>
 
   <div class="actions">
 
@@ -523,6 +707,90 @@ musicControl.addEventListener('click',async()=>{
   }
 
 });
+
+/* کنترل اسلایدر */
+
+const slides = Array.from(document.querySelectorAll('.gallery-slide'));
+const dots = Array.from(document.querySelectorAll('.gallery-dot'));
+const galleryCounter = document.getElementById('galleryCounter');
+const galleryFrame = document.getElementById('galleryFrame');
+
+let currentSlide = 0;
+let slideTimer;
+
+function showSlide(index){
+
+  currentSlide = (index + slides.length) % slides.length;
+
+  slides.forEach((slide,i)=>{
+    slide.classList.toggle('active',i===currentSlide);
+  });
+
+  dots.forEach((dot,i)=>{
+    dot.classList.toggle('active',i===currentSlide);
+  });
+
+  galleryCounter.textContent =
+    String(currentSlide+1).padStart(2,'0') +
+    ' / ' +
+    String(slides.length).padStart(2,'0');
+}
+
+function nextSlide(){
+  showSlide(currentSlide+1);
+}
+
+function previousSlide(){
+  showSlide(currentSlide-1);
+}
+
+function startSlideTimer(){
+  clearInterval(slideTimer);
+  slideTimer = setInterval(nextSlide,4500);
+}
+
+document.getElementById('galleryNext').addEventListener('click',()=>{
+  nextSlide();
+  startSlideTimer();
+});
+
+document.getElementById('galleryPrev').addEventListener('click',()=>{
+  previousSlide();
+  startSlideTimer();
+});
+
+dots.forEach((dot,index)=>{
+  dot.addEventListener('click',()=>{
+    showSlide(index);
+    startSlideTimer();
+  });
+});
+
+/* جابه‌جایی با کشیدن انگشت */
+
+let touchStartX = 0;
+let touchEndX = 0;
+
+galleryFrame.addEventListener('touchstart',e=>{
+  touchStartX = e.changedTouches[0].screenX;
+},{passive:true});
+
+galleryFrame.addEventListener('touchend',e=>{
+  touchEndX = e.changedTouches[0].screenX;
+
+  const difference = touchStartX-touchEndX;
+
+  if(Math.abs(difference)>45){
+    if(difference>0){
+      nextSlide();
+    }else{
+      previousSlide();
+    }
+    startSlideTimer();
+  }
+},{passive:true});
+
+startSlideTimer();
 </script>
 
 </body>
