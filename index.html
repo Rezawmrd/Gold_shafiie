@@ -27,8 +27,7 @@ body{
   margin:0;
   min-height:100vh;
   overflow-x:hidden;
-  background:
-    radial-gradient(ellipse at 50% 35%,#211b10 0%,#0b0a08 48%,#050505 100%);
+  background:radial-gradient(ellipse at 50% 35%,#211b10 0%,#0b0a08 48%,#050505 100%);
   color:var(--cream);
   font-family:Vazirmatn,sans-serif;
 }
@@ -153,10 +152,7 @@ body:before{
   letter-spacing:4px;
   white-space:nowrap;
   color:#f6e4ad;
-  text-shadow:
-    0 1px 1px #fff8,
-    0 0 8px #d8b66a88,
-    0 0 22px #d8b66a44;
+  text-shadow:0 1px 1px #fff8,0 0 8px #d8b66a88,0 0 22px #d8b66a44;
   pointer-events:none;
 }
 
@@ -179,9 +175,7 @@ body:before{
   transition:opacity .35s;
 }
 
-.envelope-scene.open{
-  cursor:default;
-}
+.envelope-scene.open{cursor:default}
 
 .touch-text{
   margin-top:28px;
@@ -288,11 +282,39 @@ body:before{
   margin:19px auto 23px;
 }
 
-/* اسلایدر نمونه کارها */
+/* دکمه‌ها */
+
+.actions{
+  display:flex;
+  gap:9px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-top:22px;
+  position:relative;
+  z-index:1;
+}
+
+.action{
+  min-width:105px;
+  padding:11px 15px;
+  border:1px solid #b89550;
+  color:var(--gold-light);
+  text-decoration:none;
+  font-size:12px;
+  transition:.25s;
+  background:#c9a65c0b;
+}
+
+.action:hover{
+  background:#d8b66a20;
+  transform:translateY(-2px);
+}
+
+/* اسلایدر انتهای صفحه */
 
 .gallery{
   position:relative;
-  margin:25px auto 26px;
+  margin:34px auto 25px;
   width:100%;
   max-width:410px;
   z-index:1;
@@ -423,32 +445,6 @@ body:before{
   letter-spacing:2px;
 }
 
-.actions{
-  display:flex;
-  gap:9px;
-  justify-content:center;
-  flex-wrap:wrap;
-  margin-top:22px;
-  position:relative;
-  z-index:1;
-}
-
-.action{
-  min-width:105px;
-  padding:11px 15px;
-  border:1px solid #b89550;
-  color:var(--gold-light);
-  text-decoration:none;
-  font-size:12px;
-  transition:.25s;
-  background:#c9a65c0b;
-}
-
-.action:hover{
-  background:#d8b66a20;
-  transform:translateY(-2px);
-}
-
 .footer{
   font-size:10px;
   color:#82785f;
@@ -479,7 +475,7 @@ body:before{
   .envelope{height:190px}
   .actions{gap:7px}
   .action{min-width:95px}
-  .gallery{margin-top:23px}
+  .gallery{margin-top:30px}
 }
 </style>
 </head>
@@ -487,8 +483,6 @@ body:before{
 <body>
 
 <main>
-
-<!-- صفحه اول: پاکت دعوت‌نامه -->
 
 <section class="cover">
 
@@ -512,8 +506,6 @@ body:before{
   </div>
 
 </section>
-
-<!-- صفحه دوم: دعوت‌نامه -->
 
 <section class="invitation" id="invitation">
 
@@ -541,7 +533,27 @@ body:before{
     انتهای پاساژ سوم جمشیدی
   </p>
 
-  <!-- اسلایدر چهار نمونه کار -->
+  <div class="actions">
+
+    <a
+      class="action"
+      href="https://www.google.com/maps/search/?api=1&query=%D8%B7%D9%84%D8%A7%D9%81%D8%B1%D9%88%D8%B4%DB%8C%20%D8%B4%D9%81%DB%8C%D8%B9%DB%8C%20%DA%AF%D9%84%D8%AF%20%D9%86%D9%88%D8%B1%D8%A2%D8%A8%D8%A7%D8%AF%20%D9%85%D9%85%D8%B3%D9%86%DB%8C%20%D8%A8%D9%84%D9%88%D8%A7%D8%B1%20%D8%A8%D8%B3%DB%8C%D8%AC"
+      target="_blank"
+      rel="noopener"
+    >مسیریابی</a>
+
+    <a class="action" href="tel:09174557934">تماس با ما</a>
+
+    <a
+      class="action"
+      href="https://instagram.com/gold_shafiie"
+      target="_blank"
+      rel="noopener"
+    >اینستاگرام</a>
+
+  </div>
+
+  <!-- اسلایدر چهار نمونه کار در انتهای صفحه -->
 
   <div class="gallery">
 
@@ -605,26 +617,6 @@ body:before{
   </div>
 
   <div class="gold-line"></div>
-
-  <div class="actions">
-
-    <a
-      class="action"
-      href="https://www.google.com/maps/search/?api=1&query=%D8%B7%D9%84%D8%A7%D9%81%D8%B1%D9%88%D8%B4%DB%8C%20%D8%B4%D9%81%DB%8C%D8%B9%DB%8C%20%DA%AF%D9%84%D8%AF%20%D9%86%D9%88%D8%B1%D8%A2%D8%A8%D8%A7%D8%AF%20%D9%85%D9%85%D8%B3%D9%86%DB%8C%20%D8%A8%D9%84%D9%88%D8%A7%D8%B1%20%D8%A8%D8%B3%DB%8C%D8%AC"
-      target="_blank"
-      rel="noopener"
-    >مسیریابی</a>
-
-    <a class="action" href="tel:09174557934">تماس با ما</a>
-
-    <a
-      class="action"
-      href="https://instagram.com/gold_shafiie"
-      target="_blank"
-      rel="noopener"
-    >اینستاگرام</a>
-
-  </div>
 
   <div class="footer">WITH LOVE &amp; GOLDEN MOMENTS</div>
 
@@ -769,25 +761,27 @@ dots.forEach((dot,index)=>{
 /* جابه‌جایی با کشیدن انگشت */
 
 let touchStartX = 0;
-let touchEndX = 0;
 
 galleryFrame.addEventListener('touchstart',e=>{
   touchStartX = e.changedTouches[0].screenX;
 },{passive:true});
 
 galleryFrame.addEventListener('touchend',e=>{
-  touchEndX = e.changedTouches[0].screenX;
 
+  const touchEndX = e.changedTouches[0].screenX;
   const difference = touchStartX-touchEndX;
 
   if(Math.abs(difference)>45){
+
     if(difference>0){
       nextSlide();
     }else{
       previousSlide();
     }
+
     startSlideTimer();
   }
+
 },{passive:true});
 
 startSlideTimer();
