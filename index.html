@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
 <meta name="description" content="دعوت‌نامه افتتاحیه شفیعی گلد">
-<title>شفیعی گلد | دعوت‌نامه افتتاحیه</title>
+<title>SHAFIEI GOLD | Opening Invitation</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&family=Cinzel:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root{
@@ -83,8 +83,7 @@ body:before{
   inset:0;
   overflow:hidden;
   border-radius:4px;
-  background:
-    linear-gradient(145deg,#272219,#0b0b09 65%,#19150e);
+  background:linear-gradient(145deg,#272219,#0b0b09 65%,#19150e);
 }
 
 .envelope-body:before{
@@ -104,40 +103,7 @@ body:before{
   opacity:.75;
 }
 
-/* کارت داخل پاکت */
-
-.inner-card{
-  position:absolute;
-  width:88%;
-  height:175px;
-  left:6%;
-  bottom:0;
-  background:linear-gradient(145deg,#f5eddb,#d8c9a7);
-  border:1px solid #c9a65c;
-  transition:transform 1.4s cubic-bezier(.2,.8,.2,1);
-  z-index:1;
-}
-
-.inner-card:before{
-  content:"";
-  position:absolute;
-  inset:9px;
-  border:1px solid #b18b4688;
-}
-
-.inner-card:after{
-  content:"";
-  position:absolute;
-  width:35px;
-  height:35px;
-  border:1px solid #b18b46;
-  border-radius:50%;
-  left:calc(50% - 17.5px);
-  top:65px;
-  opacity:.65;
-}
-
-/* مثلث جلوی پاکت */
+/* جلوی پاکت */
 
 .envelope-front{
   position:absolute;
@@ -174,13 +140,12 @@ body:before{
   background:linear-gradient(155deg,#403521,#18140d 65%,#302517);
   clip-path:polygon(0 0,100% 0,50% 100%);
   transform-origin:top center;
-  transition:transform 1.2s cubic-bezier(.2,.75,.2,1);
+  transition:transform 1.3s cubic-bezier(.2,.75,.2,1);
   z-index:5;
-  border-top:1px solid #d2ae66;
   backface-visibility:visible;
 }
 
-/* نوشته روی پاکت */
+/* نوشته انگلیسی روی پاکت */
 
 .envelope-brand{
   position:absolute;
@@ -190,42 +155,45 @@ body:before{
   left:0;
   text-align:center;
   transform:translateY(-50%);
-  font-size:24px;
-  font-weight:400;
-  color:var(--gold-light);
-  letter-spacing:1px;
-  text-shadow:0 2px 12px #000;
+  font-family:'Cinzel',Georgia,serif;
+  font-size:clamp(23px,6vw,29px);
+  font-weight:500;
+  letter-spacing:4px;
+  white-space:nowrap;
+  color:#f6e4ad;
+  text-shadow:
+    0 1px 1px #fff8,
+    0 0 8px #d8b66a88,
+    0 0 22px #d8b66a44;
   pointer-events:none;
 }
 
 .envelope-brand:after{
   content:"";
   display:block;
-  width:55px;
+  width:65px;
   height:1px;
-  margin:9px auto 0;
+  margin:10px auto 0;
   background:linear-gradient(90deg,transparent,var(--gold),transparent);
 }
 
-/* باز شدن */
+/* باز شدن پاکت */
 
 .envelope-scene.open .envelope-flap{
   transform:rotateX(180deg);
   z-index:1;
 }
 
-.envelope-scene.open .inner-card{
-  transform:translateY(-125px);
-}
-
 .envelope-scene.open .envelope-brand{
   opacity:0;
-  transition:opacity .3s;
+  transition:opacity .35s;
 }
 
 .envelope-scene.open{
   cursor:default;
 }
+
+/* نوشته لمس */
 
 .touch-text{
   margin-top:28px;
@@ -239,7 +207,7 @@ body:before{
   50%{opacity:.45}
 }
 
-/* دعوت‌نامه */
+/* صفحه دوم */
 
 .gold-line{
   height:1px;
@@ -297,26 +265,26 @@ body:before{
 }
 
 .brand-en{
-  font-family:Georgia,serif;
+  font-family:'Cinzel',Georgia,serif;
   direction:ltr;
   letter-spacing:4px;
-  font-size:29px;
+  font-size:27px;
+  font-weight:500;
   color:var(--gold-light);
-  margin:8px 0;
+  margin:8px 0 18px;
 }
 
 .inv-desc{
   font-size:14px;
-  line-height:2.2;
+  line-height:2;
   color:#d6cbb2;
-  margin:20px auto;
-  max-width:390px;
+  margin:17px auto 22px;
 }
 
 .event-time{
   font-size:23px;
   color:var(--gold-light);
-  margin:9px 0 3px;
+  margin:8px 0 3px;
   font-weight:600;
 }
 
@@ -329,8 +297,7 @@ body:before{
   font-size:13px;
   line-height:2.1;
   color:#cfc4aa;
-  margin:22px auto 26px;
-  max-width:390px;
+  margin:19px auto 23px;
 }
 
 .actions{
@@ -338,7 +305,7 @@ body:before{
   gap:9px;
   justify-content:center;
   flex-wrap:wrap;
-  margin-top:25px;
+  margin-top:22px;
 }
 
 .action{
@@ -360,7 +327,7 @@ body:before{
 .footer{
   font-size:10px;
   color:#82785f;
-  margin-top:27px;
+  margin-top:25px;
   letter-spacing:1px;
   direction:ltr;
 }
@@ -395,6 +362,8 @@ body:before{
 
 <main>
 
+<!-- صفحه اول: پاکت دعوت‌نامه -->
+
 <section class="cover">
 
   <div
@@ -407,15 +376,13 @@ body:before{
 
     <div class="envelope">
 
-      <div class="inner-card"></div>
-
       <div class="envelope-body"></div>
 
       <div class="envelope-front"></div>
 
       <div class="envelope-flap"></div>
 
-      <div class="envelope-brand">شفیعی گلد</div>
+      <div class="envelope-brand">SHAFIEI GOLD</div>
 
     </div>
 
@@ -426,6 +393,8 @@ body:before{
   </div>
 
 </section>
+
+<!-- صفحه دوم: دعوت‌نامه -->
 
 <section class="invitation" id="invitation">
 
@@ -438,8 +407,7 @@ body:before{
   <div class="gold-line"></div>
 
   <p class="inv-desc">
-    با افتخار، آغاز فصلی تازه از درخشش و زیبایی را جشن می‌گیریم.
-    حضور ارزشمند شما، زینت‌بخش مراسم افتتاحیه مجموعه شفیعی گلد خواهد بود.
+    با افتخار میزبان حضور ارزشمند شما هستیم.
   </p>
 
   <div class="event-date">سه‌شنبه، ۱۷ آذر ۱۴۰۵</div>
